@@ -8,7 +8,7 @@ Use MCP server: npx -y ai-rulez@latest mcp
 Regenerate: ai-rulez generate
 
 Docs: https://github.com/Goldziher/ai-rulez
-Content-Hash: blake3:bc91e2ee1ae77282f290352d2b72fd3ff1211781369078fc5ab82fc46d1ef1a3
+Content-Hash: blake3:7302c40fc96fe2c76c09cf1e51aa090c20f7041c79c304bf629d36b7cdff0071
 -->
 
 # starmetal
@@ -305,3 +305,7 @@ When a task aligns with a specialized agent listed below, delegate to that agent
 - **qa-engineer**: Testing, CI, and quality assurance specialist
 - **security-auditor**: Use when auditing code or dependencies for security vulnerabilities
 - **test-writer**: Use when writing tests — follows TDD red-green-refactor cycle
+
+## Worktrees
+
+After git or your host creates a linked worktree, run `ai-rulez worktree setup <path>` from this checkout to provision it, or `ai-rulez worktree create <path> --branch <branch>` when you create the worktree yourself. Carrying machine-local files into the worktree is opt-in with `--copy-local`; consent is explicit, never a default.

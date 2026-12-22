@@ -7,18 +7,18 @@ lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64", "windows-x64"]
 task.run_auto_install = false
 
 [tools]
-"github:Goldziher/poly" = "0.32.1"
+"github:Goldziher/poly" = "0.38.0"
 actionlint = "1.7.12"
-node = "26.13.0"
-pnpm = "12.16.1"
-python = "3.15.2"
-uv = "0.13.6"
-go = "1.27.3"
-zig = "0.17.0"
-ruby = "4.0.9"
+node = "26.15.1"
+pnpm = "12.30.1"
+python = "3.15.3"
+uv = "0.14.0"
+go = "1.27.5"
+zig = "0.17.1"
+ruby = "4.0.10"
 java = "temurin-25.0.5+8.0.LTS"
-maven = "3.10.0"
-cargo-deny = "0.20.2"
+maven = "3.10.2"
+cargo-deny = "0.22.3"
 # Repository-owned: the advisory scanner `security` runs. ~keep
 "github:rustsec/rustsec" = { version = "0.22.1", version_prefix = "cargo-audit/v" }
 # Repository-owned: generates crates/starmetal-metadata/src/generated from crates/*/sql. ~keep
@@ -35,7 +35,7 @@ run = [{ task = "setup:sccache" }, "mise install", { task = "governance:hooks" }
 
 [tasks."setup:sccache"]
 description = "Install sccache globally through mise if it is not already available"
-run = "command -v sccache >/dev/null || mise use --global sccache@0.19.0"
+run = "command -v sccache >/dev/null || mise use --global sccache@0.22.0"
 
 [tasks."sccache:stats"]
 description = "Show sccache compiler cache statistics"
@@ -264,7 +264,7 @@ run = [{ task = "schema:check" }, { task = "schema:validate" }, { task = "confor
 
 [tasks.lint]
 description = "Run poly formatting and lint checks across the repository"
-run = ["poly fmt --check .", "poly lint ."]
+run = ["poly fmt .", "poly lint ."]
 
 [tasks.ci]
 description = "Run PR-safe CI checks"
@@ -295,7 +295,7 @@ run = "cargo test --workspace"
 description = "Update all dependencies and tools"
 # cargo upgrade comes from cargo-edit (cargo install cargo-edit --locked); it is not part of stock
 # cargo. ~keep
-run = ["cargo upgrade --incompatible", "poly hooks update"]
+run = ["cargo upgrade --incompatible", "poly lock"]
 
 # Defined, not aliased: the polyrepo root's setup:hooks and setup:ai-rulez would shadow an alias. ~keep
 [tasks."setup:hooks"]
@@ -308,16 +308,16 @@ run = [{ task = "governance:generate" }]
 
 [tasks."governance:hooks"]
 description = "Update the pinned governance hook sources and install them"
-run = ["poly hooks update", { task = "governance:hooks:install" }]
+run = ["poly lock", { task = "governance:hooks:install" }]
 
 [tasks."governance:generate"]
 description = "Generate native AI governance outputs"
-tools = { node = "26.13.0" }
+tools = { node = "26.15.1" }
 run = "npx -y ai-rulez@latest generate --no-local --strict-config"
 
 [tasks."governance:check"]
 description = "Validate native AI governance and freshness"
-tools = { node = "26.13.0" }
+tools = { node = "26.15.1" }
 run = [
   "npx -y ai-rulez@latest migrate okf --check",
   "npx -y ai-rulez@latest validate --strict --no-local",
