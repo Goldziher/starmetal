@@ -34,7 +34,7 @@
   },
   "dependencies": {
     "adm-zip": "^0.6.1",
-    "tar": "^7.5.22"
+    "tar": "^8.2.2"
   },
   "publishConfig": {
     "access": "public"
